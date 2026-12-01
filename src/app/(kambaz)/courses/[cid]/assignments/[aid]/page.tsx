@@ -59,7 +59,9 @@ function AssignmentForm({
   const backToList = () => router.push(`/courses/${courseId}/assignments`);
   const save = async () => {
     if (existing) {
-      updateAssignment(await client.updateAssignment(assignment));
+      // The route answers with the updateOne status, not the assignment, so cache what was sent
+      await client.updateAssignment(assignment);
+      updateAssignment(assignment);
     } else {
       addAssignment(await client.createAssignmentForCourse(courseId, assignment));
     }
