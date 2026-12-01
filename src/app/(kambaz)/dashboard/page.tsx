@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import CourseCard from "./CourseCard";
 import * as client from "../courses/client";
@@ -14,70 +14,40 @@ import { useAccountContext } from "../account/AccountContext";
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
   const setCourses = useCoursesStore((state) => state.setCourses);
-  const addCourse = useCoursesStore((state) => state.addCourse);
-  const updateCourse = useCoursesStore((state) => state.updateCourse);
-  const deleteCourse = useCoursesStore((state) => state.deleteCourse);
   const { currentUser } = useAccountContext();
   const [course, setCourse] = useState<Course>(emptyCourse);
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [allCourses, setAllCourses] = useState<Course[]>([]);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const load = async () => {
-      setCourses(
-        currentUser ? await client.findMyCourses() : await client.fetchAllCourses(),
-      );
-    };
-    load();
-  }, [currentUser, setCourses]);
-
-  useEffect(() => {
-    if (!showAllCourses) return;
-    const load = async () => {
+  const reload = useCallback(async () => {
+    setCourses(
+      currentUser ? await client.findMyCourses() : await client.fetchAllCourses(),
+    );
+    if (currentUser && showAllCourses) {
       setAllCourses(await client.fetchAllCourses());
-    };
-    load();
-  }, [showAllCourses]);
+    }
+  }, [currentUser, showAllCourses, setCourses]);
 
-  const run = async (action: () => Promise<void>) => {
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  const run = async (action: () => Promise<unknown>) => {
     try {
       await action();
+      await reload();
       setError("");
     } catch (e) {
       setError(axios.isAxiosError(e) ? e.response?.data?.message ?? e.message : String(e));
     }
   };
-  const onAddCourse = () =>
-    run(async () => {
-      const newCourse = await client.createCourse(course);
-      addCourse(newCourse);
-      setAllCourses([...allCourses, newCourse]);
-    });
-  const onUpdateCourse = () =>
-    run(async () => {
-      // The route answers with the updateOne status, not the course, so cache what was sent
-      await client.updateCourse(course);
-      updateCourse(course);
-      setAllCourses(allCourses.map((c) => (c._id === course._id ? course : c)));
-    });
-  const onDeleteCourse = (courseId: string) =>
-    run(async () => {
-      await client.deleteCourse(courseId);
-      deleteCourse(courseId);
-      setAllCourses(allCourses.filter((c) => c._id !== courseId));
-    });
-
-  const onEnroll = (c: Course) =>
-    run(async () => {
-      await client.enrollIntoCourse("current", c._id);
-      addCourse(c);
-    });
+  const onAddCourse = () => run(() => client.createCourse(course));
+  const onUpdateCourse = () => run(() => client.updateCourse(course));
+  const onDeleteCourse = (courseId: string) => run(() => client.deleteCourse(courseId));
+  const onEnroll = (c: Course) => run(() => client.enrollIntoCourse("current", c._id));
   const onUnenroll = (courseId: string) =>
-    run(async () => {
-      await client.unenrollFromCourse("current", courseId);
-      deleteCourse(courseId);
-    });
+    run(() => client.unenrollFromCourse("current", courseId));
 
   // The cache holds only the signed-in user's courses, so membership in it is enrollment
   const enrolledIn = (courseId: string) => courses.some((c) => c._id === courseId);
