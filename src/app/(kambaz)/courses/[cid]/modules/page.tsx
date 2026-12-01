@@ -37,8 +37,9 @@ export default function Modules() {
     // editing is UI-only state, so it stays out of the PUT body
     const remote = { ...module };
     delete remote.editing;
-    const saved = await client.updateModule(remote);
-    updateModule(saved);
+    // The route answers with the updateOne status, not the module, so cache what was sent
+    await client.updateModule(remote);
+    updateModule(remote);
   };
 
   return (
