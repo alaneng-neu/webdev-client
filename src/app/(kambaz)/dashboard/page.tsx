@@ -56,9 +56,10 @@ export default function Dashboard() {
     });
   const onUpdateCourse = () =>
     run(async () => {
-      const saved = await client.updateCourse(course);
-      updateCourse(saved);
-      setAllCourses(allCourses.map((c) => (c._id === saved._id ? saved : c)));
+      // The route answers with the updateOne status, not the course, so cache what was sent
+      await client.updateCourse(course);
+      updateCourse(course);
+      setAllCourses(allCourses.map((c) => (c._id === course._id ? course : c)));
     });
   const onDeleteCourse = (courseId: string) =>
     run(async () => {
@@ -149,7 +150,7 @@ export default function Dashboard() {
       <input
         type="date"
         className={`mb-3 ${fieldClass}`}
-        value={course.startDate}
+        value={course.startDate?.slice(0, 10)}
         onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
         id="wd-course-start-date"
       />
