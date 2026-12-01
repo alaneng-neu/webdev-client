@@ -4,13 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAccountContext } from "./AccountContext";
 
-const LABELS = { signin: "Signin", signup: "Signup", profile: "Profile" } as const;
+const LABELS = { signin: "Signin", signup: "Signup", profile: "Profile", users: "Users" } as const;
 
 export default function AccountNavigation() {
   const { currentUser } = useAccountContext();
-  const links = currentUser
-    ? (["profile"] as const)
-    : (["signin", "signup"] as const);
+  const links: (keyof typeof LABELS)[] = !currentUser
+    ? ["signin", "signup"]
+    : currentUser.role === "ADMIN"
+      ? ["profile", "users"]
+      : ["profile"];
   const pathname = usePathname() ?? "";
   const linkClass = (path: string) =>
     pathname === path

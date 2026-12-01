@@ -102,7 +102,36 @@ export default function PeopleDetails({
                 </button>
               ))}
           </div>
-          <b>Roles:</b> <span className="wd-roles">{user.role}</span>
+          <b>Email:</b>{" "}
+          {editing ? (
+            <input
+              type="email"
+              className="wd-edit-email mb-1 rounded border border-neutral-300 px-2 py-0.5"
+              value={user.email ?? ""}
+              onChange={(e) => setUser({ ...user, email: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") saveUser();
+              }}
+            />
+          ) : (
+            <span className="wd-email">{user.email}</span>
+          )}
+          <br />
+          <b>Roles:</b>{" "}
+          {editing ? (
+            <select
+              className="wd-edit-role mb-1 rounded border border-neutral-300 px-2 py-0.5"
+              value={user.role}
+              onChange={(e) => setUser({ ...user, role: e.target.value })}
+            >
+              <option value="STUDENT">Students</option>
+              <option value="TA">Assistants</option>
+              <option value="FACULTY">Faculty</option>
+              <option value="ADMIN">Administrators</option>
+            </select>
+          ) : (
+            <span className="wd-roles">{user.role}</span>
+          )}
           <br />
           <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
           <br />

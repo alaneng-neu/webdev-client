@@ -57,7 +57,7 @@ export default function PeopleTable({
               <td className="wd-login-id p-2">{user.loginId}</td>
               <td className="wd-section p-2">{user.section}</td>
               <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">{user.lastActivity}</td>
+              <td className="wd-last-activity p-2">{user.lastActivity?.slice(0, 10)}</td>
               <td className="wd-total-activity p-2">{user.totalActivity}</td>
             </tr>
           ))}
