@@ -2,10 +2,6 @@
 
 import Editor from "react-simple-wysiwyg";
 
-// Tailwind's preflight strips list markers and link styling, which authored HTML relies on
-const htmlClass =
-  "[&_a]:text-blue-600 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6";
-
 export function RichTextEditor({
   id,
   value,
@@ -16,15 +12,10 @@ export function RichTextEditor({
   onChange: (html: string) => void;
 }) {
   return (
-    <Editor
-      id={id}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={`bg-white ${htmlClass}`}
-    />
+    <Editor id={id} value={value} onChange={(e) => onChange(e.target.value)} className="bg-white" />
   );
 }
 
 export function Html({ html, className = "" }: { html: string; className?: string }) {
-  return <div className={`${htmlClass} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }

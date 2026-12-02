@@ -66,7 +66,7 @@ export default function QuizItem({
           <button
             type="button"
             onClick={onTogglePublish}
-            className="wd-quiz-publish-toggle text-xl"
+            className="wd-quiz-publish-toggle border-0 bg-transparent p-0 text-xl"
             title={quiz.published ? "Published. Click to unpublish" : "Unpublished. Click to publish"}
             aria-label={quiz.published ? `Unpublish ${quiz.title}` : `Publish ${quiz.title}`}
           >

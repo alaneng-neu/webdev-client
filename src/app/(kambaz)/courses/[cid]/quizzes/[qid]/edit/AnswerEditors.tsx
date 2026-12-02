@@ -12,7 +12,7 @@ const answerLabel = (correct: boolean) =>
     <span className="w-36 shrink-0 text-sm text-neutral-600">Possible Answer</span>
   );
 
-const addButtonClass = "ms-auto flex items-center gap-1 text-sm text-red-600";
+const addButtonClass = "border-0 bg-transparent p-0 ms-auto flex items-center gap-1 text-sm text-red-600";
 
 export function MultipleChoiceAnswers({ question, setQuestion }: Props) {
   const choices = question.choices;
@@ -42,7 +42,7 @@ export function MultipleChoiceAnswers({ question, setQuestion }: Props) {
           />
           <button
             type="button"
-            className="wd-mc-remove mt-2 text-neutral-500 disabled:opacity-30"
+            className="wd-mc-remove border-0 bg-transparent p-0 mt-2 text-neutral-500 disabled:opacity-30"
             aria-label={`Remove answer ${i + 1}`}
             disabled={choices.length <= 2}
             onClick={() => {
@@ -103,7 +103,7 @@ export function FillInBlankAnswers({ question, setQuestion }: Props) {
           />
           <button
             type="button"
-            className="wd-blank-remove text-neutral-500 disabled:opacity-30"
+            className="wd-blank-remove border-0 bg-transparent p-0 text-neutral-500 disabled:opacity-30"
             aria-label={`Remove possible answer ${i + 1}`}
             disabled={answers.length <= 1}
             onClick={() => setAnswers(answers.filter((_, j) => j !== i))}

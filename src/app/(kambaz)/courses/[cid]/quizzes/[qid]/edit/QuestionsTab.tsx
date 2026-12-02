@@ -23,10 +23,10 @@ function QuestionPreview({
           {question.title} ({QUESTION_TYPES[question.type]})
         </span>
         <span className="ms-auto text-sm">{question.points} pts</span>
-        <button type="button" className="wd-question-edit text-neutral-600" aria-label={`Edit question ${number}`} onClick={onEdit}>
+        <button type="button" className="wd-question-edit border-0 bg-transparent p-0 text-neutral-600" aria-label={`Edit question ${number}`} onClick={onEdit}>
           <FaPencilAlt />
         </button>
-        <button type="button" className="wd-question-delete text-red-600" aria-label={`Delete question ${number}`} onClick={onDelete}>
+        <button type="button" className="wd-question-delete border-0 bg-transparent p-0 text-red-600" aria-label={`Delete question ${number}`} onClick={onDelete}>
           <FaTrash />
         </button>
       </div>

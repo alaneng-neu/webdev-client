@@ -71,7 +71,7 @@ function QuizEditor({ cid, initial }: { cid: string; initial: Quiz }) {
     `-mb-px rounded-t border px-4 py-2 text-sm ${
       tab === t
         ? "border-neutral-300 border-b-white bg-white text-neutral-900"
-        : "border-transparent text-red-600"
+        : "border-transparent bg-transparent text-red-600"
     }`;
 
   return (
