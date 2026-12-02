@@ -6,23 +6,29 @@ import { useModulesStore } from "../../../store/modulesStore";
 export default function ModuleControlButtons({
   moduleId,
   deleteModule,
+  canEdit,
 }: {
   moduleId: string;
   deleteModule: (moduleId: string) => void;
+  canEdit: boolean;
 }) {
   const editModule = useModulesStore((state) => state.editModule);
   return (
     <div className="flex items-center gap-2">
-      <FaPencilAlt
-        className="cursor-pointer text-blue-600"
-        onClick={() => editModule(moduleId)}
-        title="Edit module"
-      />
-      <FaTrash
-        className="cursor-pointer text-red-600"
-        onClick={() => deleteModule(moduleId)}
-        title="Delete module"
-      />
+      {canEdit && (
+        <>
+          <FaPencilAlt
+            className="cursor-pointer text-blue-600"
+            onClick={() => editModule(moduleId)}
+            title="Edit module"
+          />
+          <FaTrash
+            className="cursor-pointer text-red-600"
+            onClick={() => deleteModule(moduleId)}
+            title="Delete module"
+          />
+        </>
+      )}
       <FaCheckCircle className="text-green-600" />
       <BsPlus className="text-3xl" />
       <IoEllipsisVertical className="text-xl" />

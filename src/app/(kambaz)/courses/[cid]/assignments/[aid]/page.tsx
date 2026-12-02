@@ -8,6 +8,7 @@ import {
   type Assignment,
 } from "../../../../store/assignmentsStore";
 import { useAccountContext } from "../../../../account/AccountContext";
+import { isFaculty } from "../../../../account/roles";
 import * as client from "../../../client";
 
 export default function AssignmentEditor() {
@@ -50,7 +51,7 @@ function AssignmentForm({
 }) {
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const canEdit = currentUser?.role !== "STUDENT";
+  const canEdit = isFaculty(currentUser);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const [assignment, setAssignment] = useState<Assignment>(

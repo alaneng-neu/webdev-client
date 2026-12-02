@@ -10,11 +10,13 @@ import {
   type Course,
 } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
+import { isFaculty } from "../account/roles";
 
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
   const setCourses = useCoursesStore((state) => state.setCourses);
   const { currentUser } = useAccountContext();
+  const canEdit = isFaculty(currentUser);
   const [course, setCourse] = useState<Course>(emptyCourse);
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [allCourses, setAllCourses] = useState<Course[]>([]);
@@ -76,55 +78,59 @@ export default function Dashboard() {
           {error}
         </p>
       )}
-      <h5 className="flex flex-wrap items-center gap-2">
-        New Course
-        <button
-          type="button"
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-          id="wd-add-new-course-click"
-          onClick={onAddCourse}
-        >
-          Add
-        </button>
-        <button
-          type="button"
-          className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-          id="wd-update-course-click"
-          onClick={onUpdateCourse}
-        >
-          Update
-        </button>
-      </h5>
-      <input
-        className={`mt-2 ${fieldClass}`}
-        value={course.name}
-        onChange={(e) => setCourse({ ...course, name: e.target.value })}
-        id="wd-course-name"
-      />
-      <textarea
-        className={fieldClass}
-        rows={3}
-        value={course.description}
-        onChange={(e) =>
-          setCourse({ ...course, description: e.target.value })
-        }
-        id="wd-course-description"
-      />
-      <input
-        className={fieldClass}
-        value={course.number}
-        onChange={(e) => setCourse({ ...course, number: e.target.value })}
-        id="wd-course-number"
-        placeholder="Course number"
-      />
-      <input
-        type="date"
-        className={`mb-3 ${fieldClass}`}
-        value={course.startDate?.slice(0, 10)}
-        onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
-        id="wd-course-start-date"
-      />
-      <hr />
+      {canEdit && (
+        <>
+          <h5 className="flex flex-wrap items-center gap-2">
+            New Course
+            <button
+              type="button"
+              className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+              id="wd-add-new-course-click"
+              onClick={onAddCourse}
+            >
+              Add
+            </button>
+            <button
+              type="button"
+              className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+              id="wd-update-course-click"
+              onClick={onUpdateCourse}
+            >
+              Update
+            </button>
+          </h5>
+          <input
+            className={`mt-2 ${fieldClass}`}
+            value={course.name}
+            onChange={(e) => setCourse({ ...course, name: e.target.value })}
+            id="wd-course-name"
+          />
+          <textarea
+            className={fieldClass}
+            rows={3}
+            value={course.description}
+            onChange={(e) =>
+              setCourse({ ...course, description: e.target.value })
+            }
+            id="wd-course-description"
+          />
+          <input
+            className={fieldClass}
+            value={course.number}
+            onChange={(e) => setCourse({ ...course, number: e.target.value })}
+            id="wd-course-number"
+            placeholder="Course number"
+          />
+          <input
+            type="date"
+            className={`mb-3 ${fieldClass}`}
+            value={course.startDate?.slice(0, 10)}
+            onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
+            id="wd-course-start-date"
+          />
+          <hr />
+        </>
+      )}
       <h2 id="wd-dashboard-published">Published Courses ({visibleCourses.length})</h2>
       <hr />
       <div
@@ -135,8 +141,8 @@ export default function Dashboard() {
           <CourseCard
             key={c._id}
             course={c}
-            onEdit={() => setCourse(c)}
-            onDelete={() => onDeleteCourse(c._id)}
+            onEdit={canEdit ? () => setCourse(c) : undefined}
+            onDelete={canEdit ? () => onDeleteCourse(c._id) : undefined}
             enrollment={
               currentUser
                 ? {

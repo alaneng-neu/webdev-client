@@ -7,10 +7,12 @@ import {
 
 export default function Module({
   module,
+  canEdit,
   deleteModule,
   saveModule,
 }: {
   module: CourseModule;
+  canEdit: boolean;
   deleteModule: (moduleId: string) => void;
   saveModule: (module: CourseModule) => void;
 }) {
@@ -32,7 +34,11 @@ export default function Module({
         ) : (
           <span>{module.name}</span>
         )}
-        <ModuleControlButtons moduleId={module._id} deleteModule={deleteModule} />
+        <ModuleControlButtons
+          moduleId={module._id}
+          deleteModule={deleteModule}
+          canEdit={canEdit}
+        />
       </div>
       <ul className="wd-lessons m-0 list-none p-0">
         {module.lessons?.map((lesson) => (

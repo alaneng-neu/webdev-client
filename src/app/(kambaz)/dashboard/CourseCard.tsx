@@ -9,8 +9,8 @@ export default function CourseCard({
   enrollment,
 }: {
   course: Course;
-  onEdit: () => void;
-  onDelete: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
   enrollment?: { enrolled: boolean; enroll: () => void; unenroll: () => void };
 }) {
   const locked = enrollment !== undefined && !enrollment.enrolled;
@@ -44,28 +44,32 @@ export default function CourseCard({
             >
               Go
             </button>
-            <button
-              type="button"
-              id="wd-edit-course-click"
-              className="inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-              onClick={(event) => {
-                event.preventDefault();
-                onEdit();
-              }}
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              id="wd-delete-course-click"
-              className="inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-              onClick={(event) => {
-                event.preventDefault();
-                onDelete();
-              }}
-            >
-              Delete
-            </button>
+            {onEdit && (
+              <button
+                type="button"
+                id="wd-edit-course-click"
+                className="inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onEdit();
+                }}
+              >
+                Edit
+              </button>
+            )}
+            {onDelete && (
+              <button
+                type="button"
+                id="wd-delete-course-click"
+                className="inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onDelete();
+                }}
+              >
+                Delete
+              </button>
+            )}
             {enrollment &&
               (enrollment.enrolled ? (
                 <button

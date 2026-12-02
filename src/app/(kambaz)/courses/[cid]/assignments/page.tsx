@@ -6,6 +6,7 @@ import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import { useAssignmentsStore, type Assignment } from "../../../store/assignmentsStore";
 import { useAccountContext } from "../../../account/AccountContext";
+import { isFaculty } from "../../../account/roles";
 import * as client from "../../client";
 
 export default function Assignments() {
@@ -13,7 +14,7 @@ export default function Assignments() {
   const courseId = String(cid);
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const canEdit = currentUser?.role !== "STUDENT";
+  const canEdit = isFaculty(currentUser);
   const assignments = useAssignmentsStore((state) => state.assignments).filter(
     (assignment) => assignment.course === courseId,
   );
