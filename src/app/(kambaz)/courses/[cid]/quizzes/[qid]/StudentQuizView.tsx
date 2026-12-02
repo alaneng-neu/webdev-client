@@ -2,7 +2,7 @@ import Link from "next/link";
 import QuizResults from "../QuizResults";
 import useLatestAttempt from "../useLatestAttempt";
 import { startBlocker } from "../attemptRules";
-import { availability, formatDate } from "../dates";
+import { availability, formatDate, minutesLabel } from "../dates";
 import { allowedAttempts, quizPoints, type Quiz } from "../../../../store/quizzesStore";
 
 export default function StudentQuizView({
@@ -25,7 +25,7 @@ export default function StudentQuizView({
     ["Due", formatDate(quiz.due) || "No due date"],
     ["Points", quizPoints(quiz)],
     ["Questions", quiz.questions.length],
-    ["Time Limit", quiz.timeLimit > 0 ? `${quiz.timeLimit} Minutes` : "None"],
+    ["Time Limit", quiz.timeLimit > 0 ? minutesLabel(quiz.timeLimit) : "None"],
     ["Attempts", `${used} of ${allowed} used`],
   ];
 

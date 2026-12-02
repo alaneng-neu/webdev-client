@@ -21,6 +21,8 @@ export const formatDate = (iso: string) => {
   return `${month} ${d.getDate()} at ${hours}:${pad(d.getMinutes())}${suffix}`;
 };
 
+export const minutesLabel = (n: number) => `${n} ${n === 1 ? "Minute" : "Minutes"}`;
+
 export type Availability = { status: "CLOSED" | "AVAILABLE" | "NOT_YET"; label: string };
 
 export const availability = (

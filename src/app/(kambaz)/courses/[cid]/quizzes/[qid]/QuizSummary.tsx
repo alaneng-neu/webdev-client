@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaPencilAlt } from "react-icons/fa";
-import { formatDate } from "../dates";
+import { formatDate, minutesLabel } from "../dates";
 import {
   ASSIGNMENT_GROUPS,
   QUIZ_TYPES,
@@ -19,7 +19,7 @@ export default function QuizSummary({ cid, quiz }: { cid: string; quiz: Quiz }) 
     ["Points", quizPoints(quiz)],
     ["Assignment Group", ASSIGNMENT_GROUPS[quiz.assignmentGroup]],
     ["Shuffle Answers", yesNo(quiz.shuffleAnswers)],
-    ["Time Limit", quiz.timeLimit > 0 ? `${quiz.timeLimit} Minutes` : "No time limit"],
+    ["Time Limit", quiz.timeLimit > 0 ? minutesLabel(quiz.timeLimit) : "No time limit"],
     ["Multiple Attempts", yesNo(quiz.multipleAttempts)],
     ["How Many Attempts", allowedAttempts(quiz)],
     ["Show Correct Answers", SHOW_CORRECT_ANSWERS[quiz.showCorrectAnswers]],
