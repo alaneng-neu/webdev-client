@@ -50,6 +50,10 @@ export const findLatestAttempt = async (
   return data;
 };
 
+export const checkAccessCode = async (quizId: string, accessCode: string) => {
+  await axiosWithCredentials.post(`${QUIZZES_API}/${quizId}/access`, { accessCode });
+};
+
 export const submitAttempt = async (
   quizId: string,
   answers: Answers,
