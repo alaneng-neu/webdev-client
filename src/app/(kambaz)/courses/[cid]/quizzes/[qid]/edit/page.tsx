@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FaBan, FaCheckCircle } from "react-icons/fa";
 import DetailsTab from "./DetailsTab";
+import QuestionsTab from "./QuestionsTab";
 import useQuiz from "../../useQuiz";
 import * as client from "../../client";
 import { quizPoints, useQuizzesStore, type Quiz } from "../../../../../store/quizzesStore";
@@ -111,6 +112,13 @@ function QuizEditor({ cid, initial }: { cid: string; initial: Quiz }) {
       </div>
 
       {tab === "details" && <DetailsTab quiz={quiz} setQuiz={setQuiz} />}
+      {/* Kept mounted so questions open for editing survive a trip to the Details tab */}
+      <div hidden={tab !== "questions"}>
+        <QuestionsTab
+          questions={quiz.questions}
+          setQuestions={(questions) => setQuiz((q) => ({ ...q, questions }))}
+        />
+      </div>
 
       {error && (
         <p id="wd-quiz-editor-error" className="mt-4 rounded bg-red-100 px-3 py-2 text-red-800">
